@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Station Team Structure - Organizational Chart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .tech-stack {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+
+        .tech-stack h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .tech-stack p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .tier {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            width: 100%;
+        }
+
+        .role-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 280px;
+            max-width: 320px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .role-card.head {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-width: 350px;
+        }
+
+        .role-card.unreal {
+            border-color: #48bb78;
+            background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+        }
+
+        .role-card.backend {
+            border-color: #4299e1;
+            background: linear-gradient(135deg, #ebf8ff 0%, #bee3f8 100%);
+        }
+
+        .role-card.graphics {
+            border-color: #ed8936;
+            background: linear-gradient(135deg, #fffaf0 0%, #fbd38d 100%);
+        }
+
+        .role-card.operations {
+            border-color: #9f7aea;
+            background: linear-gradient(135deg, #faf5ff 0%, #e9d8fd 100%);
+        }
+
+        .role-card.recruitment {
+            border: 3px dashed #fc8181;
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+        }
+
+        .role-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .role-card.head .role-title {
+            color: white;
+        }
+
+        .role-count {
+            display: inline-block;
+            background: #edf2f7;
+            color: #2d3748;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .role-card.head .role-count {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .role-card.recruitment .role-count {
+            background: #fc8181;
+            color: white;
+        }
+
+        .skills {
+            margin-top: 12px;
+        }
+
+        .skills h4 {
+            font-size: 0.9em;
+            color: #4a5568;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .role-card.head .skills h4 {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #edf2f7;
+            color: #2d3748;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            margin: 4px 4px 4px 0;
+        }
+
+        .role-card.head .skill-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .experience {
+            margin-top: 12px;
+            padding: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .role-card.head .experience {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .connector {
+            height: 40px;
+            width: 2px;
+            background: #cbd5e0;
+            margin: 0 auto;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 2px solid;
+        }
+
+        .legend-box.head {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+        }
+
+        .legend-box.unreal {
+            background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+            border-color: #48bb78;
+        }
+
+        .legend-box.backend {
+            background: linear-gradient(135deg, #ebf8ff 0%, #bee3f8 100%);
+            border-color: #4299e1;
+        }
+
+        .legend-box.graphics {
+            background: linear-gradient(135deg, #fffaf0 0%, #fbd38d 100%);
+            border-color: #ed8936;
+        }
+
+        .legend-box.operations {
+            background: linear-gradient(135deg, #faf5ff 0%, #e9d8fd 100%);
+            border-color: #9f7aea;
+        }
+
+        .legend-box.recruitment {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border: 3px dashed #fc8181;
+        }
+
+        .summary {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .summary h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .summary-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .summary-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .summary-label {
+            color: #718096;
+            font-size: 1em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .role-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎬 Modern TV Station Team Structure</h1>
+        <p class="subtitle">Organizational Chart for Broadcast Operations with Unreal Engine 5 & Stype Central</p>
+
+        <div class="tech-stack">
+            <h3>🚀 Technology Stack</h3>
+            <p><strong>Broadcasting:</strong> Stype Central + Unreal Engine 5 (AR/VR/MR enabled)</p>
+            <p><strong>Backend:</strong> Kotlin (Spring Boot), C# (ASP.NET Core), JavaScript (Node.js)</p>
+        </div>
+
+        <div class="org-chart">
+            <!-- Tier 1: Technical Head -->
+            <div class="tier">
+                <div class="role-card head">
+                    <div class="role-count">🔴 HIRING: 1 Position</div>
+                    <div class="role-title">🎯 Technical Head / Tech Lead</div>
+                    <div class="experience">⏱️ Experience: 7+ years required</div>
+                    <div class="skills">
+                        <h4>Required Skills:</h4>
+                        <span class="skill-tag">Game Engines</span>
+                        <span class="skill-tag">Backend Development</span>
+                        <span class="skill-tag">System Architecture</span>
+                        <span class="skill-tag">Project Management</span>
+                        <span class="skill-tag">AR/VR/MR</span>
+                        <span class="skill-tag">Team Leadership</span>
+                        <span class="skill-tag">Broadcasting Tech</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connector"></div>
+
+
+            <div class="tier">
+                <div class="role-card backend">
+                    <div class="role-count">🔴 HIRING: 1 Position</div>
+                    <div class="role-title">⚙️ Backend Engineer</div>
+                    <div class="experience">⏱️ 5 years experience</div>
+                    <div class="skills">
+                        <h4>Skills:</h4>
+                        <span class="skill-tag">Kotlin / Spring Boot</span>
+                        <span class="skill-tag">C# / ASP.NET Core</span>
+                        <span class="skill-tag">JavaScript / Node.js</span>
+                        <span class="skill-tag">API Development</span>
+                        <span class="skill-tag">Database Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 2: Department Leads -->
+            <div class="tier">
+                <!-- Unreal Engine Team -->
+                <div class="role-card unreal">
+                    <div class="role-count">🔴 HIRING: 1 Position</div>
+                    <div class="role-title">💻 Unreal C++ Developer</div>
+                    <div class="experience">⏱️ Experienced Developer</div>
+                    <div class="skills">
+                        <h4>Required Skills:</h4>
+                        <span class="skill-tag">Unreal Engine C++</span>
+                        <span class="skill-tag">Blueprints</span>
+                        <span class="skill-tag">Game Architecture</span>
+                        <span class="skill-tag">Performance Optimization</span>
+                        <span class="skill-tag">Broadcasting Integration</span>
+                    </div>
+                </div>
+
+                <div class="role-card unreal">
+                    <div class="role-count">🔴 HIRING: 1 Position</div>
+                    <div class="role-title">🎨 Technical Artist</div>
+                    <div class="experience">⏱️ Experienced in UE5</div>
+                    <div class="skills">
+                        <h4>Required Skills:</h4>
+                        <span class="skill-tag">VFX</span>
+                        <span class="skill-tag">Shader Development</span>
+                        <span class="skill-tag">Material Creation</span>
+                        <span class="skill-tag">Niagara Systems</span>
+                        <span class="skill-tag">Real-time Rendering</span>
+                    </div>
+                </div>
+
+                <div class="role-card unreal">
+                    <div class="role-count">🔴 HIRING: 1 Position</div>
+                    <div class="role-title">🏗️ Level Designer (Unreal)</div>
+                    <div class="experience">⏱️ Expert Level Design</div>
+                    <div class="skills">
+                        <h4>Required Skills:</h4>
+                        <span class="skill-tag">Unreal Editor</span>
+                        <span class="skill-tag">Level Design</span>
+                        <span class="skill-tag">Virtual Set Design</span>
+                        <span class="skill-tag">Lighting</span>
+                        <span class="skill-tag">Optimization</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- Tier 3: Backend & Graphics -->
+            <div class="tier">
+
+
+                <div class="role-card graphics">
+                    <div class="role-count">🔴 HIRING: 2 Position</div>
+                    <div class="role-title">🎭 3D Artist / Animator / Motion Graphics Designer</div>
+                    <div class="experience">⏱️ Experienced</div>
+                    <div class="skills">
+                        <h4>Required Skills:</h4>
+                        <span class="skill-tag">3D Modeling</span>
+                        <span class="skill-tag">Texturing</span>
+                        <span class="skill-tag">Maya/Blender/3ds Max</span>
+                        <span class="skill-tag">PBR Workflows</span>
+                        <span class="skill-tag">Real-time Assets</span>
+                        <span class="skill-tag">Motion Capture</span>
+                        <span class="skill-tag">Rigging</span>
+                        <span class="skill-tag">Unreal Sequencer</span>
+                        <span class="skill-tag">Animation Blueprints</span>
+                        <span class="skill-tag">After Effects</span>
+                        <span class="skill-tag">Motion Design</span>
+                        <span class="skill-tag">2D/3D Animation</span>
+                        <span class="skill-tag">Compositing</span>
+                        <span class="skill-tag">Broadcast Graphics</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- Tier 4: Additional Roles -->
+            <div class="role-card operations">
+                <div class="role-count">🔴 HIRING: 1 Position</div>
+                <div class="role-title">📡 Stype Central Operator</div>
+                <div class="experience">⏱️ Broadcasting Experience</div>
+                <div class="skills">
+                    <h4>Required Skills:</h4>
+                    <span class="skill-tag">Stype Central</span>
+                    <span class="skill-tag">Camera Tracking</span>
+                    <span class="skill-tag">Live Broadcasting</span>
+                    <span class="skill-tag">AR Integration</span>
+                    <span class="skill-tag">Troubleshooting</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-box head"></div>
+            <span>Leadership</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-box unreal"></div>
+            <span>Unreal Engine Team</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-box backend"></div>
+            <span>Backend Development</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-box graphics"></div>
+            <span>Graphics/Art Team</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-box operations"></div>
+            <span>Operations</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-box recruitment"></div>
+            <span>🔴 Needs Recruitment</span>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h2>📊 Recruitment Summary</h2>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <div class="summary-number">7</div>
+                <div class="summary-label">Total Positions Required</div>
+            </div>
+            <div class="summary-item" style="border-left-color: #fc8181;">
+                <div class="summary-number" style="color: #fc8181;">7</div>
+                <div class="summary-label">Positions to Recruit</div>
+            </div>
+            <div class="summary-item" style="border-left-color: #48bb78;">
+                <div class="summary-number" style="color: #48bb78;">0</div>
+                <div class="summary-label">Position Filled</div>
+            </div>
+            <div class="summary-item" style="border-left-color: #ed8936;">
+                <div class="summary-number" style="color: #ed8936;">4</div>
+                <div class="summary-label">Departments</div>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+
+</html>
